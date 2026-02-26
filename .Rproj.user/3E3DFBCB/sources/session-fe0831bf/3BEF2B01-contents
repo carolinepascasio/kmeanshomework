@@ -1,0 +1,25 @@
+---
+title: "Homework 5"
+author: "Caroline Pascasio"
+output: html_document
+date: "2026-02-13"
+---
+
+```{r setup, include=FALSE}
+library(tidyverse)
+knitr::opts_chunk$set(echo = TRUE)
+```
+### R Packages and Shiny
+*Question 1:* 
+
+fluidPage() → Creates the overall page layout.
+
+titlePanel() → Adds a title
+
+sidebarLayout() → Splits page into sidebar + main area.
+
+sidebarPanel() → Holds inputs (sliders, buttons).
+
+mainPanel() → Displays outputs (plots, tables).
+
+*Question 2:* 

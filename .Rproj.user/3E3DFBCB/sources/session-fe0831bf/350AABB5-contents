@@ -1,0 +1,264 @@
+---
+title: "Homework 5"
+author: "Caroline Pascasio"
+output: html_document
+date: "2026-02-13"
+---
+
+```{r setup, include=FALSE}
+library(tidyverse)
+library(NHANES)
+data(NHANES)
+knitr::opts_chunk$set(echo = TRUE)
+```
+### Part 1: __R Packages and Shiny__ {.tabset}
+
+#### *Question 1:*
+
+fluidPage() → Creates the overall page layout.
+
+titlePanel() → Adds a title
+
+sidebarLayout() → Splits page into sidebar + main area.
+
+sidebarPanel() → Holds inputs (sliders, buttons).
+
+mainPanel() → Displays outputs (plots, tables).
+
+#### *Question 2:*
+app.R code used to make Shiny App!
+```r
+library(shiny)
+library(kmeanshomework)
+
+ui <- fluidPage(
+  titlePanel("k-means clustering"),
+  sidebarLayout(
+    sidebarPanel(
+      sliderInput("clusters",
+                  "Number of clusters:",
+                  min = 1,
+                  max = 9,
+                  value = 3)
+    ),
+    mainPanel(
+      plotOutput("plot1")
+    )
+  )
+)
+
+server <- function(input, output, session) {
+
+  output$plot1 <- renderPlot({
+
+    data <- faithful[, 1:2]
+
+    kmeans_result <- kmeans_calc(data, input$clusters)
+
+    kmeans_plot(data, kmeans_result)
+
+  })
+
+}
+
+shinyApp(ui = ui, server = server)
+```
+
+### Part 2: __TidyVerse__ {.tabset}
+
+#### __*Dplyer (1-13)*__ {.tabset}
+
+##### *Question 1:* 
+__D__
+
+##### *Question 2:* 
+__B__
+
+##### *Question 3:* 
+__C__
+
+##### *Question 4:* 
+__C,D,E__
+
+##### *Question 5-8:* 
+
+```r
+murders <- mutate(murders,
+                  rate = total / population * 100000)
+
+murders <- mutate(murders,
+                  rank = rank(-rate))
+```
+
+```r
+select(murders, state, abb)
+```
+
+```r 
+filter(rank <= 5)
+```
+##### *Question 9:* 
+34
+```r
+no_south <- filter(murders, region != "South")
+nrow(no_south)
+```
+##### *Question 10:* 
+22
+```r
+murders_nw <- filter(murders,
+                     region %in% c("Northeast", "West"))
+nrow(murders_nw)
+```
+##### *Question 11:*
+Hawaii, Idaho, Maine, NH, Oregon, Utah, Vermont, Wyoming
+```r
+my_states <- murders %>%
+  filter(region %in% c("Northeast", "West") &
+         rate < 1) %>%
+  select(state, rate, rank)
+
+my_states
+```
+##### *Question 12:*
+```r
+murders %>%
+  filter(region %in% c("Northeast", "West") &
+         rate < 1) %>%
+  select(state, rate, rank)
+```
+##### *Question 13:*
+```r
+data(murders)
+
+my_states <- murders %>%
+  mutate(rate = total / population * 100000,
+         rank = rank(-rate)) %>%
+  filter(region %in% c("Northeast", "West") &
+         rate < 1) %>%
+  select(state, rate, rank)
+
+my_states
+```
+#### __*NHANES (14-20)*__ {.tabset}
+
+##### *Question 14:*
+Mean = 108
+Sd = 10.1
+```{r}
+ref <- NHANES %>%
+  filter(Gender == "female",
+         AgeDecade == " 20-29") %>%
+  summarize(mean_bp = mean(BPSysAve, na.rm = TRUE),
+            sd_bp   = sd(BPSysAve, na.rm = TRUE))
+
+ref
+```
+
+##### *Question 15:*
+
+```{r}
+ref_avg <- NHANES %>%
+  filter(Gender == "female",
+         AgeDecade == " 20-29") %>%
+  summarize(mean_bp = mean(BPSysAve, na.rm = TRUE)) %>%
+  pull(mean_bp)
+
+ref_avg
+```
+
+##### *Question 16:*
+Min BP = 84 Max BP = 179
+
+```{r}
+NHANES %>%
+     filter(Gender == "female",
+            AgeDecade == " 20-29") %>%
+     summarize(min_bp = min(BPSysAve, na.rm = TRUE),
+               max_bp = max(BPSysAve, na.rm = TRUE))
+```
+
+##### *Question 17:*
+```{r}
+NHANES %>%
+  filter(Gender == "female") %>%
+  group_by(AgeDecade) %>%
+  summarize(mean_bp = mean(BPSysAve, na.rm = TRUE),
+            sd_bp   = sd(BPSysAve, na.rm = TRUE))
+```
+
+##### *Question 18:*
+```{r}
+NHANES %>%
+  filter(Gender == "male") %>%
+  group_by(AgeDecade) %>%
+  summarize(mean_bp = mean(BPSysAve, na.rm = TRUE),
+            sd_bp   = sd(BPSysAve, na.rm = TRUE))
+```
+
+##### *Question 19:*
+```{r}
+NHANES %>%
+  group_by(AgeDecade, Gender) %>%
+  summarize(mean_bp = mean(BPSysAve, na.rm = TRUE),
+            sd_bp   = sd(BPSysAve, na.rm = TRUE),
+            .groups = "drop")
+```
+
+##### *Question 20:*
+```{r}
+NHANES %>%
+  filter(Gender == "male",
+         AgeDecade == " 40-49") %>%
+  group_by(Race1) %>%
+  summarize(mean_bp = mean(BPSysAve, na.rm = TRUE),
+            .groups = "drop") %>%
+  arrange(mean_bp)
+```
+
+##### *Question 21:*
+Murders is in tidy format AND is stored in a tibble!
+```r
+library(dslabs)
+data(murders)
+class(murders)
+```
+
+##### *Question 22:*
+```{r}
+library(tidyverse)
+library(dslabs)
+data(murders)
+
+murders_tibble <- as_tibble(murders)
+```
+
+##### *Question 23:*
+```{r}
+murders_grouped <- murders %>%
+  group_by(region)
+```
+
+##### *Question 24:*
+```{r}
+murders %>%
+  pull(population) %>%
+  log() %>%
+  mean() %>%
+  exp()
+```
+
+##### *Question 25:*
+```{r}
+library(purrr)
+
+map_df(1:100, function(n) {
+  tibble(
+    n = n,
+    s_n = sum(1:n),
+    s_n_2 = sum((1:n)^2)
+  )
+})
+```
+
+

@@ -1,0 +1,43 @@
+---
+title: "Homework 4"
+author: "Caroline Pascasio"
+output: html_document
+date: "2026-02-13"
+---
+
+```{r setup, include=FALSE}
+library(tidyverse)
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+### Data Structures and R Markdown {.tabset}
+
+#### Data Structures
+*__QUESTION 1__*
+```{r}
+summary(presidential)
+```
+
+```{r}
+presidential
+```
+
+ * __Scan, readLines, read_html,readr, and readxl__ are all ways of importing data into R. Each command has its own benefits, for example the __scan__ and the __readLines__ is best for use on simple vectors and lines of text. The __read__ commands are for things like web pages, CSVs, or Excel sheets. 
+
+*__QUESTION 2__*
+
+S3 is a simple and informal object system that assigns a class attribute to objects and uses method dispatch. It is flexible and widely used in base R and tidyverse. S4 is more formal, requiring definitions and validations. R6 is a modern system using reference semantics that allows modifications to be made in place. S3 is commonly used when creating custom statistical objects or defining print and summary methods.
+
+#### R Markdown
+
+*__QUESTION 1__*
+
+```{r, echo=FALSE}
+knitr::include_graphics("markdown_complete.png")
+```
+
+
+
+*__QUESTION 2__*
+
+ * See attached __.rmd__

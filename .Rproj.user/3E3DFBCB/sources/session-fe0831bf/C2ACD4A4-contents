@@ -1,0 +1,35 @@
+library(shiny)
+library(kmeanshomework)
+ui <- fluidPage(
+
+  # Put a titlePanel here
+  titlePanel("k-means clustering"),
+
+
+  sidebarLayout(
+    # Sidebar. Put your inputs inside the sidebarPanel
+    sidebarPanel(
+
+    ),
+
+    # Main panel. put your output plot here
+    mainPanel(
+
+    )
+  )
+)
+
+server <- function(input, output, session) {
+
+  output$plot1 <- renderPlot({
+
+    kmeans_result <- kmeans_calc(data, input$clusters)
+
+    kmeans_plot(data, kmeans_result)
+
+  })
+
+}
+
+
+shinyApp(ui = ui, server = server)
